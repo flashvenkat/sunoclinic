@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>SunoClinic — Pitch Deck</title>
+    <title>SunoClinic — Pitch Deck (Scaler × Wispr Flow Round 2)</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -15,328 +15,605 @@
       * {
         box-sizing: border-box;
       }
+      html,
       body {
         margin: 0;
-        font-family: 'Instrument Sans', 'Noto Sans Telugu', sans-serif;
-        background: #f9f7f2;
-        color: #16221d;
+        padding: 0;
+        font-family: 'Instrument Sans', 'Noto Sans Telugu', system-ui, sans-serif;
+        background: #faf8f4;
+        color: #17211d;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .slide {
         width: 1280px;
         height: 720px;
-        padding: 56px 72px;
+        padding: 48px 64px 40px 64px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: #f9f7f2;
-        border-bottom: 1px solid #dfd9ce;
-        page-break-after: always;
+        background: #faf8f4;
         position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
       }
-      .slide-header {
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .cover-accent {
+        position: absolute;
+        right: -120px;
+        top: -120px;
+        width: 520px;
+        height: 520px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(15, 118, 110, 0.14) 0%, rgba(15, 118, 110, 0) 70%);
+        pointer-events: none;
+      }
+      .topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: 'DM Mono', monospace;
-        font-size: 14px;
-        color: #55665e;
       }
-      .brand-pill {
-        background: #e3f2ec;
-        color: #0e6f52;
-        padding: 6px 14px;
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Schibsted Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #17211d;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
         border-radius: 8px;
-        font-weight: 500;
+        background: #0f766e;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
       }
-      h1, h2 {
+      .slide-num {
+        font-family: 'DM Mono', monospace;
+        font-size: 13px;
+        color: #5b6b64;
+        background: #f0ede6;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid #e1dcd1;
+      }
+      .pill {
+        display: inline-block;
+        background: #e5f3f0;
+        color: #0f766e;
+        border: 1px solid #b8e0d8;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1,
+      h2,
+      h3 {
         font-family: 'Schibsted Grotesk', 'Noto Sans Telugu', sans-serif;
         letter-spacing: -0.025em;
         margin: 0;
-        color: #12201a;
+        color: #13201b;
       }
       h1 {
-        font-size: 54px;
-        line-height: 1.08;
+        font-size: 56px;
+        line-height: 1.06;
       }
       h2 {
-        font-size: 38px;
+        font-size: 36px;
         line-height: 1.15;
       }
-      p, li {
-        font-size: 22px;
-        line-height: 1.5;
-        color: #36453e;
+      h3 {
+        font-size: 19px;
+        line-height: 1.25;
       }
-      ul, ol {
-        margin: 18px 0 0 0;
-        padding-left: 28px;
+      p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.5;
+        color: #394842;
+      }
+      ul {
+        margin: 12px 0 0 0;
+        padding-left: 20px;
       }
       li {
-        margin-bottom: 12px;
+        font-size: 16.5px;
+        line-height: 1.48;
+        color: #394842;
+        margin-bottom: 8px;
       }
-      .grid-2 {
+      .cols-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 32px;
-        margin-top: 24px;
+        gap: 28px;
+        align-items: center;
+      }
+      .cols-2-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .cols-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
       .card {
         background: #fffefb;
         border: 1px solid #dfd9ce;
-        border-radius: 16px;
-        padding: 28px;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 2px 10px rgba(20, 40, 32, 0.04);
       }
-      .card h3 {
-        font-family: 'Schibsted Grotesk', sans-serif;
-        font-size: 22px;
-        margin: 0 0 10px 0;
-        color: #0e6f52;
+      .card-accent {
+        background: #eef7f5;
+        border: 1px solid #b8e0d8;
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card-warn {
+        background: #fef8eb;
+        border: 1px solid #eed9a8;
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .num-badge {
+        font-family: 'DM Mono', monospace;
+        font-size: 13px;
+        font-weight: 500;
+        color: #0f766e;
+        background: #e5f3f0;
+        padding: 3px 9px;
+        border-radius: 6px;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+      .shot-frame {
+        background: #fffefb;
+        border: 1px solid #d9d2c5;
+        border-radius: 14px;
+        padding: 10px;
+        box-shadow: 0 12px 30px rgba(20, 40, 32, 0.08);
+      }
+      .shot-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #ece7dd;
+      }
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .flow-step {
+        background: #fffefb;
+        border: 1px solid #dfd9ce;
+        border-radius: 12px;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 136px;
+      }
+      .flow-step strong {
+        font-size: 14px;
+        line-height: 1.35;
+        color: #17211d;
+        display: block;
+        margin-top: 8px;
+      }
+      .flow-step span.sub {
+        font-size: 12px;
+        line-height: 1.35;
+        color: #5b6b64;
+        margin-top: 6px;
       }
       .footer {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #e3ded3;
+        padding-top: 12px;
         font-family: 'DM Mono', monospace;
-        font-size: 13px;
-        color: #6b7a73;
-        border-top: 1px solid #e6e0d5;
-        padding-top: 14px;
+        font-size: 12px;
+        color: #627069;
+      }
+      .link-box {
+        font-family: 'DM Mono', monospace;
+        font-size: 15px;
+        color: #0f766e;
+        background: #e5f3f0;
+        border: 1px solid #b8e0d8;
+        padding: 10px 16px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-top: 14px;
+        text-decoration: none;
       }
     </style>
   </head>
   <body>
-    <!-- Slide 1: Problem -->
+    <!-- SLIDE 1: COVER -->
     <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Healthcare Access</span>
-        <span>01 / 10</span>
+      <div class="cover-accent"></div>
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">01 / 08</span>
       </div>
-      <div>
-        <h1>Clinic forms exclude patients who speak better than they type.</h1>
-        <p style="margin-top: 20px; max-width: 960px;">
-          In Indian outpatient clinics, patient registration and pre-consultation intake rely on English-first paper forms or small mobile keyboards. Elderly patients and regional-language speakers face immediate friction before they ever see the doctor.
-        </p>
-      </div>
-      <div class="footer">
-        <span>Scaler × Wispr Flow — India Runs on Voice (Round 2)</span>
-        <span>Problem</span>
-      </div>
-    </section>
 
-    <!-- Slide 2: Target Users -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Target Users</span>
-        <span>02 / 10</span>
-      </div>
-      <div>
-        <h2>Built for patients and doctors in Indian clinics</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Patients</h3>
-            <ul>
-              <li>Telugu-speaking and English-speaking visitors</li>
-              <li>Elderly patients who find typing difficult</li>
-              <li>People with limited digital literacy who prefer speaking naturally</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Doctors</h3>
-            <ul>
-              <li>Outpatient clinicians needing structured context fast</li>
-              <li>Clear visibility into symptoms, medicines, allergies, and missing details</li>
-            </ul>
-          </div>
+      <div class="cols-2" style="gap: 40px;">
+        <div>
+          <span class="pill">Scaler × Wispr Flow Hackathon – Round 2 · Healthcare Access</span>
+          <h1>SunoClinic</h1>
+          <p style="font-size: 26px; font-weight: 600; color: #0f766e; margin-top: 14px; line-height: 1.25;">
+            Healthcare conversations, made simpler through voice.
+          </p>
+          <p style="margin-top: 18px; font-size: 17px; max-width: 520px;">
+            A voice-first patient intake prototype for India in English and Telugu, turning spoken answers into structured, doctor-ready clinical summaries.
+          </p>
+        </div>
+
+        <div class="shot-frame">
+          <img src="screenshots/welcome.png" alt="SunoClinic Welcome Screen" style="max-height: 410px; object-fit: cover; object-position: top;" />
         </div>
       </div>
+
       <div class="footer">
-        <span>SunoClinic</span>
-        <span>Target Users</span>
+        <span>SunoClinic · Voice-First Patient Intake Prototype</span>
+        <span>Round 2 Submission</span>
       </div>
     </section>
 
-    <!-- Slide 3: Existing Form-Based Experience -->
+    <!-- SLIDE 2: THE PROBLEM -->
     <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Current Friction</span>
-        <span>03 / 10</span>
-      </div>
-      <div>
-        <h2>Why typing-led intake fails in practice</h2>
-        <ul>
-          <li><strong>Language barrier:</strong> Forms are predominantly English, forcing patients to rely on family members or reception staff.</li>
-          <li><strong>Small-screen typing:</strong> Elderly patients struggle with mobile keyboards and multi-field forms.</li>
-          <li><strong>Unstructured handoff:</strong> Verbal explanations at the desk are forgotten or shortened, leaving doctors to re-ask basic history during consultation.</li>
-        </ul>
-      </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>Existing Form Experience</span>
-      </div>
-    </section>
-
-    <!-- Slide 4: SunoClinic Voice-First Solution -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Solution</span>
-        <span>04 / 10</span>
-      </div>
-      <div>
-        <h2>One focused voice-first intake flow</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Speak Instead of Type</h3>
-            <p>Large microphone button using browser Web Speech API (en-IN / te-IN), plus optional question read-aloud and Wispr Flow desktop dictation support.</p>
-          </div>
-          <div class="card">
-            <h3>Confirm &amp; Hand Off</h3>
-            <p>Patients review, edit at the cursor, and explicitly confirm answers before generating a printable A4 report for the doctor.</p>
-          </div>
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
         </div>
+        <span class="slide-num">02 / 08</span>
       </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>Voice-First Solution</span>
-      </div>
-    </section>
 
-    <!-- Slide 5: Complete User Journey -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · User Journey</span>
-        <span>05 / 10</span>
-      </div>
       <div>
-        <h2>End-to-end journey in 6 screens</h2>
-        <ol>
-          <li><strong>Welcome:</strong> Choose English or Telugu and read the privacy notice.</li>
-          <li><strong>Voice Intake (Q1):</strong> Hear or read the main health concern and answer by voice.</li>
-          <li><strong>Follow-up Questions (Q2–Q8):</strong> Onset, duration, pain, other symptoms, medicines, allergies, and medical history—one at a time.</li>
-          <li><strong>Confirmation:</strong> Review all answers, edit inline or by voice, and confirm accuracy.</li>
-          <li><strong>Doctor Queue &amp; A4 Report:</strong> Clinician filters intakes, checks missing fields, and prints/exports PDF.</li>
-        </ol>
-      </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>Complete User Journey</span>
-      </div>
-    </section>
-
-    <!-- Slide 6: Why English and Telugu -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Language Access</span>
-        <span>06 / 10</span>
-      </div>
-      <div>
-        <h2>Why English (en-IN) and Telugu (te-IN)</h2>
-        <ul>
-          <li><strong>Regional impact:</strong> Telugu is spoken by tens of millions across Telangana and Andhra Pradesh, where clinics serve both urban English speakers and regional-language families.</li>
-          <li><strong>First-class Telugu UI:</strong> Noto Sans Telugu typography, natural patient-friendly phrasing, and te-IN speech recognition &amp; playback.</li>
-          <li><strong>Clinician bridge:</strong> Preserves the patient's original Telugu statement alongside a rule-formatted English summary for the doctor.</li>
-        </ul>
-      </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>English &amp; Telugu</span>
-      </div>
-    </section>
-
-    <!-- Slide 7: Technical Architecture & Dependencies -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Architecture</span>
-        <span>07 / 10</span>
-      </div>
-      <div>
-        <h2>Lightweight, zero-secret-key architecture</h2>
-        <div class="grid-2">
+        <span class="pill">The Problem</span>
+        <h2>Patient intake relies on typing when many patients prefer speaking.</h2>
+        <div class="cols-2-top" style="margin-top: 24px;">
           <div class="card">
-            <h3>Stack &amp; Dependencies</h3>
+            <span class="num-badge">Patient Friction</span>
+            <h3>Digital forms create barriers</h3>
             <ul>
-              <li>React 19 + Vite 6 + JavaScript</li>
-              <li>Tailwind CSS v4 + Lucide React</li>
-              <li>Browser Web Speech API &amp; Web Audio AnalyserNode</li>
+              <li>Traditional registration and intake require typing on small screens or filling out paper forms.</li>
+              <li>Elderly patients and people uncomfortable with typing find digital forms slow or inconvenient.</li>
+              <li>English-only interfaces add friction for regional-language speakers.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Engineering Choices</h3>
+            <span class="num-badge">Clinical Impact</span>
+            <h3>Doctors need structured context</h3>
             <ul>
-              <li>No paid APIs, secret keys, or external DB</li>
-              <li>Deterministic rule-based summary builder</li>
-              <li>Complementary Wispr Flow desktop dictation into focused fields</li>
+              <li>Without organized intake, clinicians spend consultation minutes re-asking basic symptom history.</li>
+              <li>Key details like symptom onset, current medicines, and allergies can be missed under clinic time pressure.</li>
+              <li>In Indian outpatient settings, bridging spoken regional languages to structured clinical summaries improves access.</li>
             </ul>
           </div>
         </div>
       </div>
+
       <div class="footer">
-        <span>SunoClinic</span>
-        <span>Technical Architecture</span>
+        <span>SunoClinic · Problem Context</span>
+        <span>Healthcare Access</span>
       </div>
     </section>
 
-    <!-- Slide 8: Privacy and Limitations -->
+    <!-- SLIDE 3: TARGET USERS -->
     <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Privacy &amp; Scope</span>
-        <span>08 / 10</span>
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">03 / 08</span>
       </div>
-      <div>
-        <h2>Transparent privacy and honest limitations</h2>
-        <ul>
-          <li><strong>Synthetic data only:</strong> Prototype uses synthetic demo patient records; no real patient data is transmitted.</li>
-          <li><strong>External speech processing:</strong> Browser speech recognition and Wispr Flow desktop dictation may process audio via vendor cloud services. SunoClinic records or stores zero audio.</li>
-          <li><strong>Non-diagnostic scope:</strong> Does not diagnose conditions, assign triage scores, or recommend treatments; not HIPAA-certified.</li>
-        </ul>
-      </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>Privacy &amp; Limitations</span>
-      </div>
-    </section>
 
-    <!-- Slide 9: Launch Plan -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Launch Plan</span>
-        <span>09 / 10</span>
-      </div>
       <div>
-        <h2>Phased single-clinic pilot plan</h2>
-        <ol>
-          <li><strong>Synthetic testing first:</strong> Validate en-IN, te-IN, and Wispr Flow workflows across Chrome and Edge on desktop and mobile.</li>
-          <li><strong>One-clinic pilot:</strong> Deploy on a reception intake device at a single outpatient clinic.</li>
-          <li><strong>Patient &amp; doctor feedback:</strong> Observe Telugu/English usability with elderly visitors and collect clinician feedback on report clarity.</li>
-          <li><strong>Privacy &amp; consent review:</strong> Complete DPDP Act consent and audited ASR review before any real patient deployment.</li>
-        </ol>
-      </div>
-      <div class="footer">
-        <span>SunoClinic</span>
-        <span>Launch Plan</span>
-      </div>
-    </section>
-
-    <!-- Slide 10: Expected Impact -->
-    <section class="slide">
-      <div class="slide-header">
-        <span class="brand-pill">SunoClinic · Expected Impact</span>
-        <span>10 / 10</span>
-      </div>
-      <div>
-        <h1>Replacing clinic form-filling with natural speech.</h1>
-        <div class="grid-2" style="margin-top: 28px;">
+        <span class="pill">Target Users &amp; Potential</span>
+        <h2>Designed for four groups across Indian outpatient care</h2>
+        <div class="cols-4" style="margin-top: 20px;">
           <div class="card">
-            <h3>For Patients</h3>
-            <p>Explain symptoms in their own voice and language, confirm accuracy, and feel heard before the consultation.</p>
+            <span class="num-badge">01</span>
+            <h3>Patients uncomfortable typing</h3>
+            <p style="font-size: 14.5px; margin-top: 8px;">
+              Elderly visitors and users with limited digital literacy can speak naturally instead of navigating small keyboards.
+            </p>
           </div>
           <div class="card">
-            <h3>For Doctors</h3>
-            <p>Start every consultation with a structured, patient-confirmed summary and clear missing-information flags.</p>
+            <span class="num-badge">02</span>
+            <h3>English &amp; Telugu speakers</h3>
+            <p style="font-size: 14.5px; margin-top: 8px;">
+              Patients switch between English (en-IN) and Telugu (te-IN) so language never blocks care communication.
+            </p>
+          </div>
+          <div class="card">
+            <span class="num-badge">03</span>
+            <h3>Clinic &amp; hospital visitors</h3>
+            <p style="font-size: 14.5px; margin-top: 8px;">
+              Patients complete structured intake at their own pace and review every answer before sharing it.
+            </p>
+          </div>
+          <div class="card">
+            <span class="num-badge">04</span>
+            <h3>Doctors &amp; care staff</h3>
+            <p style="font-size: 14.5px; margin-top: 8px;">
+              Receive a scannable queue and printable A4 report with symptoms, medications, allergies, and missing items.
+            </p>
+          </div>
+        </div>
+        <div class="card-accent" style="margin-top: 18px; padding: 14px 20px;">
+          <p style="font-size: 15px; color: #123c36;">
+            <strong>Broad Potential vs. Initial Reach:</strong> Broadly applicable to outpatient clinic visitors across India—starting with Telugu-speaking communities in Andhra Pradesh &amp; Telangana (Census of India language base) and English speakers. Realistic initial reach starts with <strong>volunteer testers and 1 local clinic pilot</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SunoClinic · Target Users</span>
+        <span>Patient &amp; Clinician Value</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: OUR SOLUTION -->
+    <section class="slide">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+
+      <div class="cols-2" style="gap: 32px;">
+        <div>
+          <span class="pill">Our Solution</span>
+          <h2>One focused voice-first intake workflow</h2>
+          <ul style="margin-top: 16px;">
+            <li><strong>Bilingual Voice Intake:</strong> Full English (en-IN) and Telugu (te-IN) interface and speech recognition.</li>
+            <li><strong>Questions Read Aloud:</strong> Optional audio playback helps users who prefer listening.</li>
+            <li><strong>Speak or Type Anytime:</strong> Microphone input with cursor-aware insertion, plus full manual editing.</li>
+            <li><strong>Patient Confirmation:</strong> Patients review and confirm answers before report creation.</li>
+            <li><strong>Doctor-Ready Report:</strong> Structured 8-field summary, missing checklist, and A4 PDF export.</li>
+          </ul>
+        </div>
+
+        <div class="shot-frame">
+          <img src="screenshots/doctor-dashboard.png" alt="SunoClinic Doctor Intake Queue" style="max-height: 430px; object-fit: cover; object-position: top;" />
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SunoClinic · Implemented Prototype</span>
+        <span>Actual Application Screenshot</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HOW IT WORKS -->
+    <section class="slide">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+
+      <div>
+        <span class="pill">How It Works</span>
+        <h2>Seven clear steps from spoken symptom to doctor report</h2>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="num-badge">1</span>
+            <strong>Open SunoClinic</strong>
+            <span class="sub">Patient sees calm welcome &amp; privacy notice</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">2</span>
+            <strong>Select language</strong>
+            <span class="sub">Choose English (en-IN) or Telugu (te-IN)</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">3</span>
+            <strong>Answer by voice</strong>
+            <span class="sub">8 guided questions with read-aloud &amp; mic</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">4</span>
+            <strong>Review &amp; edit</strong>
+            <span class="sub">Fix words inline or re-speak any answer</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">5</span>
+            <strong>Confirm details</strong>
+            <span class="sub">Explicit consent checkbox before submit</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">6</span>
+            <strong>Report generated</strong>
+            <span class="sub">Rule-formatted summary &amp; missing list</span>
+          </div>
+          <div class="flow-step">
+            <span class="num-badge">7</span>
+            <strong>Doctor reviews</strong>
+            <span class="sub">Filter queue, mark reviewed, export PDF</span>
+          </div>
+        </div>
+        <div class="card-accent" style="margin-top: 22px; padding: 14px 20px;">
+          <p style="font-size: 15.5px; color: #123c36;">
+            <strong>Safety &amp; Control:</strong> SunoClinic never guesses missing medical details and never generates automated diagnoses or prescriptions.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SunoClinic · End-to-End Workflow</span>
+        <span>Patient Consent First</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TECHNOLOGY AND DEPENDENCIES -->
+    <section class="slide">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+
+      <div>
+        <span class="pill">Technology, Dependencies &amp; Failure Plan</span>
+        <h2>Zero paid AI APIs, transparent dependencies, graceful fallback</h2>
+        <div class="cols-2-top" style="margin-top: 18px;">
+          <div class="card">
+            <h3>Dependencies &amp; Cost</h3>
+            <ul>
+              <li><strong>Frontend &amp; Hosting:</strong> React 19, Vite 6, Tailwind CSS v4, Lucide icons, Docker/Nginx or Vercel (free tier, zero secret keys).</li>
+              <li><strong>Browser Web Speech API &amp; SpeechSynthesis:</strong> Free in supported browsers (best in Chrome/Edge over HTTPS/localhost).</li>
+              <li><strong>Wispr Flow Pro:</strong> Optional external desktop dictation tool (paid subscription outside SunoClinic; not an embedded SDK).</li>
+            </ul>
+          </div>
+          <div class="card-warn">
+            <h3>Failure Plan &amp; Privacy Boundaries</h3>
+            <ul>
+              <li><strong>If Speech Recognition Fails / Unavailable:</strong> Disables mic gracefully, shows clear guidance, and keeps <strong>manual typing fallback</strong> 100% functional.</li>
+              <li><strong>External Processing:</strong> Browser speech recognition may use vendor cloud servers; SunoClinic records/stores zero audio.</li>
+              <li><strong>Prototype Scope:</strong> Synthetic demo data only; no paid AI APIs, no production DB, and no HIPAA claims.</li>
+            </ul>
           </div>
         </div>
       </div>
+
       <div class="footer">
-        <span>SunoClinic — Voice-First Patient Intake</span>
-        <span>Expected Impact</span>
+        <span>SunoClinic · Zero Paid APIs · Zero Secret Keys</span>
+        <span>Honest Engineering</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: LAUNCH PLAN AND FUTURE ROADMAP -->
+    <section class="slide">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+
+      <div>
+        <span class="pill">Launch Plan &amp; Roadmap</span>
+        <h2>Step-by-step path from volunteer testing to clinic adoption</h2>
+        <div class="cols-4" style="margin-top: 22px;">
+          <div class="card-accent">
+            <span class="num-badge">Implemented</span>
+            <h3>Phase 1: Prototype</h3>
+            <ul>
+              <li>Voice-first 8-question flow</li>
+              <li>EN &amp; TE support + read-aloud</li>
+              <li>Manual fallback &amp; cursor edit</li>
+              <li>Structured A4 report &amp; PDF</li>
+              <li>Demo dashboard (synthetic)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="num-badge">Planned</span>
+            <h3>Phase 2: Volunteer Tests</h3>
+            <ul>
+              <li>Test with volunteer patients</li>
+              <li>Demonstrate to local clinicians</li>
+              <li>Collect feedback on wording</li>
+              <li>Improve voice &amp; edit flow</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="num-badge">Planned</span>
+            <h3>Phase 3: Clinic Pilot</h3>
+            <ul>
+              <li>Pilot with 1 local clinic</li>
+              <li>Privacy &amp; consent review</li>
+              <li>Add secure backend &amp; auth</li>
+              <li>Authorized doctor access</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="num-badge">Planned</span>
+            <h3>Phase 4: Expansion</h3>
+            <ul>
+              <li>Gradual language expansion</li>
+              <li>More clinic adoptions</li>
+              <li>Appointment integration</li>
+              <li>Follow-up notifications</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SunoClinic · Phased Rollout</span>
+        <span>Phase 1 Built · Phases 2–4 Planned</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CLOSING -->
+    <section class="slide">
+      <div class="cover-accent"></div>
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SunoClinic</span>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+
+      <div class="cols-2" style="gap: 36px;">
+        <div>
+          <span class="pill">Scaler × Wispr Flow Hackathon – Round 2</span>
+          <h1 style="font-size: 46px;">Let patients speak. Let doctors focus on care.</h1>
+          <ul style="margin-top: 18px;">
+            <li>Voice-first patient intake in English and Telugu</li>
+            <li>Patient-reviewed and explicitly confirmed answers</li>
+            <li>Structured, printable A4 reports for doctors</li>
+            <li>Built for simpler healthcare access in India</li>
+          </ul>
+          <a class="link-box" href="https://github.com/flashvenkat/sunoclinic">
+            github.com/flashvenkat/sunoclinic
+          </a>
+        </div>
+
+        <div class="shot-frame">
+          <img src="screenshots/patient-report.png" alt="SunoClinic Structured Patient Report" style="max-height: 430px; object-fit: cover; object-position: top;" />
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SunoClinic · Synthetic Demo Prototype</span>
+        <span>Thank You</span>
       </div>
     </section>
   </body>
