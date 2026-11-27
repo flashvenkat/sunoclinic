@@ -1,0 +1,210 @@
+/* Hallmark · checked: 2026-11-27 · genre: modern-minimal · theme: Dose · shape: app screen · v2.0.0 */
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    background-color: var(--bg-muted);
+    color: var(--ink-muted);
+    box-shadow: none;
+  }
+}
+
+/* Dose Atmospheric Morning Paper + Window Light */
+.dose-backdrop {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  isolation: isolate;
+}
+
+.dose-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dose-daylight {
+  pointer-events: none;
+  position: fixed;
+  inset: -12% -10% auto -10%;
+  height: 70vh;
+  z-index: -2;
+  background:
+    radial-gradient(48% 60% at 18% 22%, var(--light-pane) 0%, transparent 72%),
+    radial-gradient(42% 55% at 82% 14%, var(--accent-soft) 0%, transparent 70%);
+  opacity: 0.78;
+  animation: daylight-drift 42s ease-in-out infinite alternate;
+}
+
+@keyframes daylight-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.03);
+  }
+}
+
+/* Tactile Moulded Controls (Dose) */
+.btn-tactile {
+  box-shadow:
+    inset 0 1px 0 var(--glint),
+    0 0 0 1px var(--border-subtle),
+    0 2px 0 var(--border-subtle);
+  transition: transform var(--dur-micro) var(--ease-ui), background-color var(--dur-micro) var(--ease-ui);
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.btn-tactile-primary {
+  background: linear-gradient(var(--accent), var(--accent-deep));
+  color: var(--ink-inverse);
+  box-shadow:
+    inset 0 1px 0 var(--glint-primary),
+    0 0 0 1px var(--accent-deep),
+    0 3px 0 var(--accent-deep);
+  transition: transform var(--dur-micro) var(--ease-ui), filter var(--dur-micro) var(--ease-ui);
+}
+
+.btn-tactile-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.btn-tactile-primary:disabled {
+  background: var(--bg-muted);
+  color: var(--ink-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-tactile-primary:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* View Entrance Motion */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter var(--dur-enter) var(--ease-out) both;
+}
+
+/* Microphone Listening Ring */
+@keyframes mic-pulse {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 var(--status-listen-ring);
+  }
+  70% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 16px transparent;
+  }
+  100% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.mic-listening-ring {
+  animation: mic-pulse 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.clinical-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dose-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dose-daylight,
+  .animate-view-enter,
+  .mic-listening-ring {
+    animation: none !important;
+  }
+
+  .btn-tactile,
+  .btn-tactile-primary {
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: var(--bg-surface) !important;
+    color: var(--ink-primary) !important;
+  }
+
+  .no-print,
+  .dose-grain,
+  .dose-daylight {
+    display: none !important;
+  }
+
+  .dose-card {
+    box-shadow: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

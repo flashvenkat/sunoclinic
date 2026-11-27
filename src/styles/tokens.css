@@ -1,0 +1,72 @@
+/* Hallmark · checked: 2026-11-27 · genre: modern-minimal · theme: Dose · shape: app screen · v2.0.0 */
+:root {
+  /* Dose Warm Morning Paper & Tinted Surfaces */
+  --bg-canvas: oklch(97.6% 0.011 88);
+  --bg-surface: oklch(99.3% 0.005 88);
+  --bg-subtle: oklch(95.6% 0.014 148);
+  --bg-muted: oklch(91.5% 0.018 148);
+
+  /* Green-Black Ink */
+  --ink-primary: oklch(21% 0.025 170);
+  --ink-secondary: oklch(34% 0.02 170);
+  --ink-muted: oklch(49% 0.022 165);
+  --ink-inverse: oklch(99% 0.006 160);
+
+  /* Hairlines & Rules */
+  --border-subtle: oklch(87% 0.02 140);
+  --border-strong: oklch(74% 0.024 148);
+
+  /* Pharmacy Green Accent */
+  --accent: oklch(48% 0.125 160);
+  --accent-deep: oklch(39% 0.105 162);
+  --accent-hover: oklch(42% 0.115 160);
+  --accent-soft: oklch(93% 0.045 160);
+  --accent-border: oklch(78% 0.075 160);
+
+  /* Daylight & Glint */
+  --light-pane: oklch(99.4% 0.016 84);
+  --glint: oklch(99.5% 0.005 88);
+  --glint-primary: oklch(99.5% 0.005 160 / 0.24);
+
+  /* Semantic Status */
+  --status-listen: oklch(49% 0.18 14);
+  --status-listen-deep: oklch(40% 0.16 14);
+  --status-listen-soft: oklch(96% 0.025 14);
+  --status-listen-border: oklch(86% 0.07 14);
+  --status-listen-ring: oklch(55% 0.18 14 / 0.28);
+
+  --status-ok: oklch(44% 0.12 160);
+  --status-ok-soft: oklch(94% 0.04 160);
+  --status-ok-border: oklch(82% 0.07 160);
+
+  --status-warn: oklch(46% 0.11 72);
+  --status-warn-soft: oklch(96% 0.045 84);
+  --status-warn-border: oklch(86% 0.08 82);
+
+  --status-info: oklch(42% 0.09 225);
+  --status-info-soft: oklch(95% 0.025 225);
+  --status-info-border: oklch(85% 0.055 225);
+
+  /* Typography */
+  --font-display: 'Schibsted Grotesk', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Noto Sans Telugu', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --tracking-display: -0.025em;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Shadows (Dose Soft Daylight Elevation) */
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.07), 0 16px 36px -22px oklch(38% 0.07 165 / 0.22);
+  --shadow-lift: 0 2px 4px oklch(30% 0.03 165 / 0.08), 0 22px 48px -20px oklch(36% 0.07 165 / 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-enter: 380ms;
+}
