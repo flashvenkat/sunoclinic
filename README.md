@@ -12,20 +12,33 @@
 1. **Built-in Browser Voice (Web Speech API):** Tap the large microphone button in SunoClinic (`SpeechRecognition` / `webkitSpeechRecognition` for `en-IN` and `te-IN`, plus `SpeechSynthesis` question read-aloud).
 2. **Wispr Flow Desktop Dictation (Complementary):** If you have **Wispr Flow Pro** installed on Windows/macOS, keep SunoClinic's in-app microphone idle (`Ready`), click inside the answer box, and dictate directly using your Wispr Flow hotkey. *(Note: Wispr Flow is an external desktop application, not embedded into the web codebase, and should not be triggered simultaneously with the in-app microphone to avoid Windows/macOS audio-device conflicts.)*
 
-## Getting Started (Docker — Recommended for Judges)
+# Run SunoClinic with Docker
 
-**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with `docker compose` available). No `.env` file, API keys, or external database are required.
+### Prerequisites
+- Docker Desktop installed.
+- Docker Compose available through Docker Desktop.
 
-1. **Build and start SunoClinic with one command:**
-   ```bash
-   docker compose up --build
-   ```
-2. **Open in browser:**
-   Visit **http://localhost:8080** in **Google Chrome** or **Microsoft Edge** for Web Speech API support.
-3. **Stop the container:**
-   ```bash
-   docker compose down
-   ```
+*(No `.env` file, API keys, or external database are required.)*
+
+### Start the application
+
+```bash
+git clone https://github.com/flashvenkat/sunoclinic.git
+cd sunoclinic
+docker compose up --build
+```
+
+*(Note: The first build may take a few minutes while downloading Node/Nginx base images and installing dependencies.)*
+
+Open:
+
+`http://localhost:8080`
+
+### Stop the application
+
+```bash
+docker compose down
+```
 
 ## Alternative: Run Locally with Node.js (`npm`)
 

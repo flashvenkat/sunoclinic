@@ -1,7 +1,12 @@
 node_modules
 dist
 .git
-.hallmark
 .env
 .env.*
+*.local
+.hallmark
+coverage
 docs
+*.log
+.DS_Store
+Thumbs.db
