@@ -368,8 +368,8 @@
           </div>
         </div>
         <div class="card-accent" style="margin-top: 18px; padding: 14px 20px;">
-          <p style="font-size: 15px; color: #123c36;">
-            <strong>Broad Potential vs. Initial Reach:</strong> Broadly applicable to outpatient clinic visitors across India—starting with Telugu-speaking communities in Andhra Pradesh &amp; Telangana (Census of India language base) and English speakers. Realistic initial reach starts with <strong>volunteer testers and 1 local clinic pilot</strong>.
+          <p style="font-size: 14.5px; color: #123c36; line-height: 1.45;">
+            <strong>Potential User Base vs. Initial Target (Census of India 2011):</strong> India has <strong>81.1 million</strong> native Telugu speakers and <strong>8.6%</strong> of the national population is aged 60+, representing a large long-term need for voice-first regional intake. <strong>Realistic initial target:</strong> <strong>10–20 volunteer patients</strong> for usability testing and <strong>1–2 local outpatient clinics</strong> in Hyderabad/Vijayawada for our first controlled pilot.
           </p>
         </div>
       </div>
@@ -488,23 +488,23 @@
       </div>
 
       <div>
-        <span class="pill">Technology, Dependencies &amp; Failure Plan</span>
-        <h2>Zero paid AI APIs, transparent dependencies, graceful fallback</h2>
+        <span class="pill">Technology, Dependencies &amp; Contingency Plan</span>
+        <h2>Zero paid AI APIs, transparent dependencies, clear fallback</h2>
         <div class="cols-2-top" style="margin-top: 18px;">
           <div class="card">
             <h3>Dependencies &amp; Cost</h3>
             <ul>
               <li><strong>Frontend &amp; Hosting:</strong> React 19, Vite 6, Tailwind CSS v4, Lucide icons, Docker/Nginx or Vercel (free tier, zero secret keys).</li>
-              <li><strong>Browser Web Speech API &amp; SpeechSynthesis:</strong> Free in supported browsers (best in Chrome/Edge over HTTPS/localhost).</li>
-              <li><strong>Wispr Flow Pro:</strong> Optional external desktop dictation tool (paid subscription outside SunoClinic; not an embedded SDK).</li>
+              <li><strong>Browser Web Speech API &amp; SpeechSynthesis:</strong> Free in supported browsers (best in Chrome/Edge over HTTPS or localhost).</li>
+              <li><strong>Wispr Flow Pro:</strong> Optional external desktop dictation tool (paid outside SunoClinic; not an embedded SDK).</li>
             </ul>
           </div>
           <div class="card-warn">
-            <h3>Failure Plan &amp; Privacy Boundaries</h3>
+            <h3>Contingency Plan &amp; Privacy Boundaries</h3>
             <ul>
-              <li><strong>If Speech Recognition Fails / Unavailable:</strong> Disables mic gracefully, shows clear guidance, and keeps <strong>manual typing fallback</strong> 100% functional.</li>
-              <li><strong>External Processing:</strong> Browser speech recognition may use vendor cloud servers; SunoClinic records/stores zero audio.</li>
-              <li><strong>Prototype Scope:</strong> Synthetic demo data only; no paid AI APIs, no production DB, and no HIPAA claims.</li>
+              <li><strong>If Speech API Fails, Is Denied, or Costs Change:</strong> SunoClinic detects unavailability, shows a clear notice, and falls back to <strong>manual keyboard typing</strong> (or OS dictation) with zero data loss.</li>
+              <li><strong>Zero Paid API Lock-In:</strong> If browser cloud speech limits change later, an open-weight self-hosted ASR (e.g., Whisper) can be swapped in without changing the UI.</li>
+              <li><strong>Scope:</strong> External browser speech services may process audio; SunoClinic stores zero audio, uses synthetic data only, and makes no HIPAA claims.</li>
             </ul>
           </div>
         </div>
@@ -527,9 +527,9 @@
       </div>
 
       <div>
-        <span class="pill">Launch Plan &amp; Roadmap</span>
-        <h2>Step-by-step path from volunteer testing to clinic adoption</h2>
-        <div class="cols-4" style="margin-top: 22px;">
+        <span class="pill">Launch Plan &amp; First-User Acquisition</span>
+        <h2>Concrete steps to reach our first 10–20 users and pilot clinic</h2>
+        <div class="cols-4" style="margin-top: 20px;">
           <div class="card-accent">
             <span class="num-badge">Implemented</span>
             <h3>Phase 1: Prototype</h3>
@@ -543,30 +543,29 @@
           </div>
           <div class="card">
             <span class="num-badge">Planned</span>
-            <h3>Phase 2: Volunteer Tests</h3>
+            <h3>Phase 2: First 10–20 Users</h3>
             <ul>
-              <li>Test with volunteer patients</li>
-              <li>Demonstrate to local clinicians</li>
-              <li>Collect feedback on wording</li>
-              <li>Improve voice &amp; edit flow</li>
+              <li>Recruit 10–20 Telugu &amp; English volunteers (family, seniors, community)</li>
+              <li>Run synthetic intake walkthroughs</li>
+              <li>Measure clarity &amp; edit friction</li>
+              <li>Refine prompts from feedback</li>
             </ul>
           </div>
           <div class="card">
             <span class="num-badge">Planned</span>
-            <h3>Phase 3: Clinic Pilot</h3>
+            <h3>Phase 3: Clinic Outreach</h3>
             <ul>
-              <li>Pilot with 1 local clinic</li>
-              <li>Privacy &amp; consent review</li>
-              <li>Add secure backend &amp; auth</li>
-              <li>Authorized doctor access</li>
+              <li>Visit 3–5 local GP clinics with a 2-min live tablet demo</li>
+              <li>Onboard 1 pilot clinic reception</li>
+              <li>Complete DPDP consent &amp; backend auth review before real data</li>
             </ul>
           </div>
           <div class="card">
             <span class="num-badge">Planned</span>
             <h3>Phase 4: Expansion</h3>
             <ul>
-              <li>Gradual language expansion</li>
-              <li>More clinic adoptions</li>
+              <li>Gradual expansion to more clinics</li>
+              <li>Add more Indian languages</li>
               <li>Appointment integration</li>
               <li>Follow-up notifications</li>
             </ul>
